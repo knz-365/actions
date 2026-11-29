@@ -9,42 +9,59 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  context:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Run a one-line script
-        run: echo Hello, world!
-      - name: Run a multi-line script
-        run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
-
-  segundo-job:
-    needs: build
-    name: "Instalacao NODEJS"
-    runs-on: ubuntu-latest
-    steps:
-      - name: "Verificacao NodeJS Version"
-        run: node --version
-      - name: "Configuracao NodeJS"
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          package-manager-cache: false
-
-      - name: "Verificacao NodeJS Version pos Configuracao"
-        run: node --version
-      - name: "Echo Variavel de Ambiente Step1"
+      - name: "Github Context"
         env:
-          STEP1: "Step1"
-        run: echo ${{ env.STEP1 }}
-      - name: "Echo Variavel de Ambiente Step2"
-        env:
-          STEP2: "Step2"
+          GITHUB_CONTEXT: ${{ toJson(github) }}
         run: |
-          echo ${{ env.STEP2 }}
-          echo "Variavel de Ambiente STEP1: ${{ env.STEP1 }}"
+          echo "GITHUB_WORKFLOW: $GITHUB_WORKFLOW"
+      - name: "env Context"
+        env:
+          ENV_CONTEXT: ${{ toJson(env) }}
+        run: |
+          echo "ENV_CONTEXT: $ENV_CONTEXT"
+      - name: "Job Context"
+        env:
+          JOB_CONTEXT: ${{ toJson(job) }}
+        run: |
+          echo "JOB_CONTEXT: $JOB_CONTEXT"
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Run a one-line script
+  #       run: echo Hello, world!
+  #     - name: Run a multi-line script
+  #       run: |
+  #         echo Add other actions to build,
+  #         echo test, and deploy your project.
+
+  # segundo-job:
+  #   needs: build
+  #   name: "Instalacao NODEJS"
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: "Verificacao NodeJS Version"
+  #       run: node --version
+  #     - name: "Configuracao NodeJS"
+  #       uses: actions/setup-node@v7
+  #       with:
+  #         node-version: ${{ env.NODE_VERSION }}
+  #         package-manager-cache: false
+
+  #     - name: "Verificacao NodeJS Version pos Configuracao"
+  #       run: node --version
+  #     - name: "Echo Variavel de Ambiente Step1"
+  #       env:
+  #         STEP1: "Step1"
+  #       run: echo ${{ env.STEP1 }}
+  #     - name: "Echo Variavel de Ambiente Step2"
+  #       env:
+  #         STEP2: "Step2"
+  #       run: |
+  #         echo ${{ env.STEP2 }}
+  #         echo "Variavel de Ambiente STEP1: ${{ env.STEP1 }}"
   #   name: "Windows runner"
   #   runs-on: windows-latest
   #   env:
