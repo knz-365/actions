@@ -46,3 +46,23 @@ terceiro-job:
 
 - [Referência sobre contextos](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts)
 - São informações pré-armazenadas no github Actions
+
+- Exemplo
+
+```yaml
+- name: "Github Context"
+  env:
+    GITHUB_CONTEXT: ${{ toJson(github) }}
+  run: |
+    echo "GITHUB_WORKFLOW: $GITHUB_WORKFLOW"
+- name: "env Context"
+  env:
+    ENV_CONTEXT: ${{ toJson(env) }}
+  run: |
+    echo "ENV_CONTEXT: $ENV_CONTEXT"
+- name: "Job Context"
+  env:
+    JOB_CONTEXT: ${{ toJson(job) }}
+  run: |
+    echo "JOB_CONTEXT: $JOB_CONTEXT"
+```

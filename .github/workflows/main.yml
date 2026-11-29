@@ -27,6 +27,12 @@ jobs:
           JOB_CONTEXT: ${{ toJson(job) }}
         run: |
           echo "JOB_CONTEXT: $JOB_CONTEXT"
+  Action-var:
+    - name: "Action Context"
+      env:
+        ACTION_CONTEXT: ${{ toJson(vars) }}
+      run: |
+        echo "ACTION_CONTEXT: $ACTION_CONTEXT"
   #   runs-on: ubuntu-latest
   #   steps:
   #     - uses: actions/checkout@v4
