@@ -35,7 +35,7 @@ jobs:
           ACTION_CONTEXT: ${{ toJson(vars) }}
         run: |
           echo "ACTION_CONTEXT: $ACTION_CONTEXT"
-          echo "ACTION_CONTEXT VAR1: ${{ vars.MAIN_VAR }}"
+          echo "ACTION_CONTEXT VAR1: ${{ vars.REP_VAR }}"
   #   runs-on: ubuntu-latest
   #   steps:
   #     - uses: actions/checkout@v4
