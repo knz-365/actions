@@ -33,3 +33,9 @@ jobs:
 
       - name: "Verificacao NodeJS Version pos Configuracao"
         run: node --version
+  terceiro-job:
+    name: "Windows runner"
+    runs-on: windows-latest
+    steps:
+      - name: "Verificacao powershell Version"
+        run: powershell -Command "$PSVersionTable.PSVersion"
