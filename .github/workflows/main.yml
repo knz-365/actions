@@ -44,8 +44,7 @@ jobs:
           STEP2: "Step2"
         run: |
           echo ${{ env.STEP2 }}
-          echo "Variavel de Ambiente STEP1: ${{ env.STEP1 }}" 2&>/dev/null || echo "Variavel de Ambiente STEP1 nao esta disponivel neste step"
-  # terceiro-job:
+          echo "Variavel de Ambiente STEP1: ${{ env.STEP1 }}"
   #   name: "Windows runner"
   #   runs-on: windows-latest
   #   env:
