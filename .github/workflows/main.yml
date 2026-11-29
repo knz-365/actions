@@ -38,4 +38,4 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: "Verificacao powershell Version"
-        run: powershell -Command "$PSVersionTable.PSVersion"
+        run: "$PSVersionTable"
