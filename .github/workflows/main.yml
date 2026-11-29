@@ -29,3 +29,6 @@ jobs:
         with:
           node-version: "26.13.1"
           package-manager-cache: false
+
+      - name: "Verificacao NodeJS Version"
+        run: node --version
