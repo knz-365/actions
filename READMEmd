@@ -1,4 +1,30 @@
+# GitHub Actions
+
 ### actions
 
 - Sempre tem bloco `uses` e `with`
 - Nome: `owner/repositorio@versão` - `actions/setup-node@v7`, senão colocar versão, pega a mais recente.
+
+### Variáveis de Ambiente
+
+- **Global**
+
+```yaml
+name: CI
+env:
+  NODE_VERSION: "26.13.1"
+```
+
+- **Job**
+- Variáveis com nomes iguais, a do job tem prioridade
+
+```yaml
+terceiro-job:
+  name: "Windows runner"
+  runs-on: windows-latest
+  env:
+    NODE_VERSION: "24.22.3"
+```
+
+- **Step**
+- Tem prioridade sobre as anteriores
