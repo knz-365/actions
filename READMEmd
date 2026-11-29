@@ -28,3 +28,13 @@ terceiro-job:
 
 - **Step**
 - Tem prioridade sobre as anteriores
+
+```yaml
+- name: "Configuracao NodeJS"
+  env:
+    NODE_VERSION: "22.23.5"
+  uses: actions/setup-node@v7
+  with:
+    node-version: ${{ env.NODE_VERSION }}
+    package-manager-cache: false
+```

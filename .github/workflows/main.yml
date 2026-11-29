@@ -35,20 +35,30 @@ jobs:
 
       - name: "Verificacao NodeJS Version pos Configuracao"
         run: node --version
-  terceiro-job:
-    name: "Windows runner"
-    runs-on: windows-latest
-    env:
-      NODE_VERSION: "24.22.3"
-    steps:
-      - name: "Verificacao powershell Version"
-        run: "$PSVersionTable"
-      - name: "Configuracao NodeJS"
+      - name: "Echo Variavel de Ambiente Step1"
         env:
-          NODE_VERSION: "22.23.5"
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          package-manager-cache: false
-      - name: "Verificacao NodeJS Version pos Configuracao"
-        run: node --version
+          STEP1: "Step1"
+        run: echo ${{ env.STEP1 }}
+      - name: "Echo Variavel de Ambiente Step2"
+        env:
+          STEP2: "Step2"
+        run: |
+          echo ${{ env.STEP2 }}
+          echo "Variavel de Ambiente STEP1: ${{ env.STEP1 }}" 2&>/dev/null || echo "Variavel de Ambiente STEP1 nao esta disponivel neste step"
+  # terceiro-job:
+  #   name: "Windows runner"
+  #   runs-on: windows-latest
+  #   env:
+  #     NODE_VERSION: "24.22.3"
+  #   steps:
+  #     - name: "Verificacao powershell Version"
+  #       run: "$PSVersionTable"
+  #     - name: "Configuracao NodeJS"
+  #       env:
+  #         NODE_VERSION: "22.23.5"
+  #       uses: actions/setup-node@v7
+  #       with:
+  #         node-version: ${{ env.NODE_VERSION }}
+  #         package-manager-cache: false
+  #     - name: "Verificacao NodeJS Version pos Configuracao"
+  #       run: node --version
