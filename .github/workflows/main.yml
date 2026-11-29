@@ -24,3 +24,8 @@ jobs:
     steps:
       - name: "Verificacao NodeJS Version"
         run: node --version
+      - name: "Versão NodeJS"
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26.13.1"
+          package-manager-cache: false
