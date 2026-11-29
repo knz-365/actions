@@ -1,13 +1,14 @@
 # GitHub Actions
 
-### actions
+### 1. actions
 
 - Sempre tem bloco `uses` e `with`
 - Nome: `owner/repositorio@versão` - `actions/setup-node@v7`, senão colocar versão, pega a mais recente.
 
-### Variáveis de Ambiente
+### 2. Variáveis de Ambiente
 
 - **Global**
+- Fica disponível em todo o workflow
 
 ```yaml
 name: CI
@@ -17,6 +18,7 @@ env:
 
 - **Job**
 - Variáveis com nomes iguais, a do job tem prioridade
+- Fica disponível em todos os steps do job
 
 ```yaml
 terceiro-job:
@@ -28,6 +30,7 @@ terceiro-job:
 
 - **Step**
 - Tem prioridade sobre as anteriores
+- Fica disponível apenas no step
 
 ```yaml
 - name: "Configuracao NodeJS"
@@ -38,3 +41,8 @@ terceiro-job:
     node-version: ${{ env.NODE_VERSION }}
     package-manager-cache: false
 ```
+
+### 3. Contextos
+
+- [Referência sobre contextos](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts)
+- São informações pré-armazenadas no github Actions
