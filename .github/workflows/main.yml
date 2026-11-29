@@ -39,14 +39,14 @@ jobs:
     name: "Windows runner"
     runs-on: windows-latest
     env:
-      NODE_VERSION_LOCAL: "24.22.3"
+      NODE_VERSION: "24.22.3"
     steps:
       - name: "Verificacao powershell Version"
         run: "$PSVersionTable"
       - name: "Configuracao NodeJS"
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION_LOCAL }}
+          node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
       - name: "Verificacao NodeJS Version pos Configuracao"
         run: node --version
