@@ -19,16 +19,17 @@ jobs:
           echo test, and deploy your project.
 
   segundo-job:
+    needs: build
     name: "Instalacao NODEJS"
     runs-on: ubuntu-latest
     steps:
       - name: "Verificacao NodeJS Version"
         run: node --version
-      - name: "Versão NodeJS"
+      - name: "Configuracao NodeJS"
         uses: actions/setup-node@v7
         with:
           node-version: "26.13.1"
           package-manager-cache: false
 
-      - name: "Verificacao NodeJS Version"
+      - name: "Verificacao NodeJS Version pos Configuracao"
         run: node --version
